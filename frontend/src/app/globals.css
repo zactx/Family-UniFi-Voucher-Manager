@@ -3,89 +3,95 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Font Families */
-  --font-system:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, ui-sans-serif,
-    system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-    "Segoe UI Symbol", "Noto Color Emoji";
+  /* Font Families — Material Design 3 uses system fonts, but we add Inter */
+  --font-sans:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
 
-  /* Primary Brand Colors */
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-200: #bfdbfe;
-  --color-primary-300: #93c5fd;
-  --color-primary-400: #60a5fa;
-  --color-primary-500: #3b82f6;
-  --color-primary-600: #2563eb;
-  --color-primary-700: #1d4ed8;
-  --color-primary-800: #1e40af;
-  --color-primary-900: #1e3a8a;
+  /* Primary — Material Design 3 blue tonal palette */
+  --color-primary-50: #e8f0fe;
+  --color-primary-100: #d2e3fc;
+  --color-primary-200: #aecbfa;
+  --color-primary-300: #8ab4f8;
+  --color-primary-400: #669df6;
+  --color-primary-500: #4285f4;
+  --color-primary-600: #1a73e8;
+  --color-primary-700: #1967d2;
+  --color-primary-800: #185abc;
+  --color-primary-900: #174ea6;
 
-  /* Secondary Colors */
-  --color-secondary-50: #f0f9ff;
-  --color-secondary-100: #e0f2fe;
-  --color-secondary-200: #bae6fd;
-  --color-secondary-300: #7dd3fc;
-  --color-secondary-400: #38bdf8;
-  --color-secondary-500: #0ea5e9;
-  --color-secondary-600: #0284c7;
-  --color-secondary-700: #0369a1;
-  --color-secondary-800: #075985;
-  --color-secondary-900: #0c4a6e;
+  /* Secondary — teal accent */
+  --color-secondary-50: #e0f7fa;
+  --color-secondary-100: #b2ebf2;
+  --color-secondary-200: #80deea;
+  --color-secondary-300: #4dd0e1;
+  --color-secondary-400: #26c6da;
+  --color-secondary-500: #00bcd4;
+  --color-secondary-600: #00acc1;
+  --color-secondary-700: #0097a7;
+  --color-secondary-800: #00838f;
+  --color-secondary-900: #006064;
 
-  /* Success Colors */
-  --color-success-50: #f0fdf4;
-  --color-success-100: #dcfce7;
-  --color-success-200: #bbf7d0;
-  --color-success-300: #86efac;
-  --color-success-400: #4ade80;
-  --color-success-500: #22c55e;
-  --color-success-600: #16a34a;
-  --color-success-700: #15803d;
-  --color-success-800: #166534;
-  --color-success-900: #14532d;
+  /* Success — green */
+  --color-success-50: #e6f4ea;
+  --color-success-100: #ceead6;
+  --color-success-200: #a8dab5;
+  --color-success-300: #81c995;
+  --color-success-400: #5bb974;
+  --color-success-500: #34a853;
+  --color-success-600: #1e8e3e;
+  --color-success-700: #188038;
+  --color-success-800: #137333;
+  --color-success-900: #0d652d;
 
-  /* Danger Colors */
-  --color-danger-50: #fef2f2;
-  --color-danger-100: #fee2e2;
-  --color-danger-200: #fecaca;
-  --color-danger-300: #fca5a5;
-  --color-danger-400: #f87171;
-  --color-danger-500: #ef4444;
-  --color-danger-600: #dc2626;
-  --color-danger-700: #b91c1c;
-  --color-danger-800: #991b1b;
-  --color-danger-900: #7f1d1d;
+  /* Danger — Material red */
+  --color-danger-50: #fce8e6;
+  --color-danger-100: #fad2cf;
+  --color-danger-200: #f6aca8;
+  --color-danger-300: #ee8d88;
+  --color-danger-400: #e67c73;
+  --color-danger-500: #ea4335;
+  --color-danger-600: #d93025;
+  --color-danger-700: #c5221f;
+  --color-danger-800: #b31412;
+  --color-danger-900: #a50e0e;
 
-  /* Warning Colors */
-  --color-warning-50: #fffbeb;
-  --color-warning-100: #fef3c7;
-  --color-warning-200: #fde68a;
-  --color-warning-300: #fcd34d;
-  --color-warning-400: #fbbf24;
-  --color-warning-500: #f59e0b;
-  --color-warning-600: #d97706;
-  --color-warning-700: #b45309;
-  --color-warning-800: #92400e;
-  --color-warning-900: #78350f;
+  /* Warning — Material amber/yellow */
+  --color-warning-50: #fef7e0;
+  --color-warning-100: #feefc3;
+  --color-warning-200: #fde293;
+  --color-warning-300: #fdd663;
+  --color-warning-400: #fcc934;
+  --color-warning-500: #fbbc04;
+  --color-warning-600: #f9ab00;
+  --color-warning-700: #f29900;
+  --color-warning-800: #ea8600;
+  --color-warning-900: #e37400;
 
-  /* Custom Box Shadows */
-  --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.1);
-  --shadow-soft-dark: 0 2px 10px rgba(0, 0, 0, 0.3);
-  --shadow-elevation: 0 4px 20px rgba(0, 0, 0, 0.15);
-  --shadow-elevation-dark: 0 4px 20px rgba(0, 0, 0, 0.4);
+  /* Material Elevation Shadows */
+  --shadow-soft: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-soft-dark: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  --shadow-elevation:
+    0 1px 2px 0 rgba(0, 0, 0, 0.3),
+    0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --shadow-elevation-dark:
+    0 1px 2px 0 rgba(0, 0, 0, 0.5),
+    0 1px 3px 1px rgba(0, 0, 0, 0.35);
+  --shadow-elevation-2:
+    0 1px 2px 0 rgba(0, 0, 0, 0.3),
+    0 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --shadow-elevation-3:
+    0 4px 8px 3px rgba(0, 0, 0, 0.15),
+    0 1px 3px 0 rgba(0, 0, 0, 0.3);
 }
 
 /* ========================================================================== */
 /* 0. Semantic Color Utilities                                                */
 /* ========================================================================== */
-
-/* ---------------------------------- */
-/* Base                               */
-/* ---------------------------------- */
 
 /* Text */
 @utility text-primary {
@@ -117,7 +123,6 @@
 @utility bg-disabled {
   @apply bg-neutral-400 dark:bg-neutral-600;
 }
-
 @utility bg-interactive {
   @apply bg-neutral-50 dark:bg-neutral-700;
 }
@@ -161,11 +166,7 @@
   @apply border-default bg-surface;
 }
 
-/* ---------------------------------- */
-/* Status                             */
-/* ---------------------------------- */
-
-/* Text */
+/* Status */
 @utility text-status-success {
   @apply text-success-700 dark:text-success-400;
 }
@@ -179,7 +180,6 @@
   @apply text-primary-700 dark:text-primary-400;
 }
 
-/* Background */
 @utility bg-status-success {
   @apply bg-success-100 dark:bg-success-900/30;
 }
@@ -193,7 +193,6 @@
   @apply bg-primary-100 dark:bg-primary-900/30;
 }
 
-/* Borders */
 @utility border-status-success {
   @apply border-success-600;
 }
@@ -208,18 +207,16 @@
 }
 
 /* ========================================================================== */
-/* 1. Semantic Animation Utilities                                            */
+/* 1. Animation Utilities                                                     */
 /* ========================================================================== */
 
-/* Hover Effects */
 @utility hover-lift {
-  @apply hover:-translate-y-1 hover:shadow-elevation hover:dark:shadow-elevation-dark;
+  @apply hover:-translate-y-0.5 hover:shadow-elevation hover:dark:shadow-elevation-dark;
 }
 @utility hover-scale {
   @apply hover:scale-105 disabled:hover:scale-100;
 }
 
-/* Slide Animations */
 @utility slide-in-right {
   @apply transform transition-transform duration-500 ease-out translate-x-full;
 }
@@ -227,7 +224,6 @@
   @apply translate-x-0;
 }
 
-/* Fade Animations */
 @utility fade-in {
   @apply transition-opacity duration-300 ease-out opacity-0;
 }
@@ -241,7 +237,6 @@
   @apply opacity-0;
 }
 
-/* Focus Animations */
 @utility focus-ring {
   @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-all duration-200;
 }
@@ -263,7 +258,7 @@
 }
 
 /* ========================================================================== */
-/* 3. Base layer: resets, defaults, theming, scrollbar                        */
+/* 3. Base layer                                                              */
 /* ========================================================================== */
 @layer base {
   * {
@@ -274,13 +269,12 @@
   }
 
   html {
-    font-family: var(--font-system);
+    font-family: var(--font-sans);
     line-height: 1.5;
+    letter-spacing: 0.01em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
-
-    /* Make non-scrollable */
     overflow: hidden;
     height: 100%;
     width: 100%;
@@ -291,74 +285,81 @@
   }
 
   body {
-    /* Make sure to respect iOS safe areas */
     height: 100%;
     min-height: 100vh;
     min-height: 100dvh;
     overflow-x: hidden;
     overflow-y: auto;
-    /* Add support for safe areas */
     padding: env(safe-area-inset-top) env(safe-area-inset-right)
       env(safe-area-inset-bottom) env(safe-area-inset-left);
 
     @apply bg-page text-primary;
   }
 
-  /* touch feedback */
   button,
   a {
     -webkit-tap-highlight-color: transparent;
     cursor: pointer;
   }
 
+  /* Material-style outlined inputs */
   select {
-    @apply appearance-none bg-surface bg-interactive-hover border border-default cursor-pointer focus-accent px-3 py-2 rounded-lg w-full;
+    @apply appearance-none bg-surface bg-interactive-hover border border-default cursor-pointer focus-accent px-3 py-2.5 rounded-xl w-full text-sm;
   }
   input {
-    @apply bg-surface border border-default focus-accent px-3 py-2 rounded-lg w-full;
+    @apply bg-surface border border-default focus-accent px-3 py-2.5 rounded-xl w-full text-sm;
+  }
+
+  /* Material Symbols baseline */
+  .material-symbols-outlined {
+    font-variation-settings:
+      "FILL" 0,
+      "wght" 400,
+      "GRAD" 0,
+      "opsz" 24;
+    vertical-align: middle;
   }
 
   /* Scrollbars */
   *::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
   }
   *::-webkit-scrollbar-track {
     background: transparent;
   }
   *::-webkit-scrollbar-thumb {
-    @apply bg-neutral-300 dark:bg-neutral-700 rounded-lg;
+    @apply bg-neutral-300 dark:bg-neutral-700 rounded-full;
   }
 }
 
 /* ========================================================================== */
-/* 4. Components layer: reusable patterns                                     */
+/* 4. Components layer                                                        */
 /* ========================================================================== */
 
 @utility btn {
-  @apply inline-flex-center bg-interactive-hover font-medium rounded-lg focus:ring-2 cursor-pointer px-4 py-2 border interactive-disabled border-default text-primary;
+  @apply inline-flex-center bg-interactive-hover font-medium rounded-xl focus:ring-2 cursor-pointer px-4 py-2.5 border interactive-disabled border-default text-primary text-sm;
 }
 
 @layer components {
-  /* Buttons */
   .btn-primary {
-    @apply btn text-white bg-primary-500 border-primary-600 hover:bg-primary-600 focus:ring-primary-300;
+    @apply btn text-white bg-primary-600 border-primary-600 hover:bg-primary-700 focus:ring-primary-300;
   }
   .btn-secondary {
-    @apply btn text-white bg-secondary-500 border-secondary-600 hover:bg-secondary-600 focus:ring-secondary-300;
+    @apply btn text-white bg-secondary-600 border-secondary-600 hover:bg-secondary-700 focus:ring-secondary-300;
   }
   .btn-success {
-    @apply btn text-white bg-success-500 border-success-600 hover:bg-success-600 focus:ring-success-300;
+    @apply btn text-white bg-success-600 border-success-600 hover:bg-success-700 focus:ring-success-300;
   }
   .btn-danger {
-    @apply btn text-white bg-danger-500 border-danger-600 hover:bg-danger-600 focus:ring-danger-300;
+    @apply btn text-white bg-danger-600 border-danger-600 hover:bg-danger-700 focus:ring-danger-300;
   }
   .btn-warning {
-    @apply btn text-white bg-warning-500 border-warning-600 hover:bg-warning-600 focus:ring-warning-300;
+    @apply btn text-white bg-warning-600 border-warning-600 hover:bg-warning-700 focus:ring-warning-300;
   }
 
   .card {
-    @apply bg-surface border border-default rounded-xl shadow-soft dark:shadow-soft-dark p-4 border-1 w-full;
+    @apply bg-surface border border-default rounded-2xl shadow-soft dark:shadow-soft-dark p-4 w-full;
   }
   .card-interactive {
     @apply cursor-pointer focus-accent hover-lift;
@@ -376,5 +377,22 @@
   }
   .sticky-tabs {
     top: var(--header-height);
+  }
+
+  /* Material chip-like badges */
+  .chip {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .chip-success {
+    @apply chip bg-status-success text-status-success;
+  }
+  .chip-danger {
+    @apply chip bg-status-danger text-status-danger;
+  }
+  .chip-warning {
+    @apply chip bg-status-warning text-status-warning;
+  }
+  .chip-info {
+    @apply chip bg-status-info text-status-info;
   }
 }

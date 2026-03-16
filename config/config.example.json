@@ -1,0 +1,34 @@
+{
+  "childPresets": [
+    {
+      "id": "example-child-1",
+      "childName": "Johnny",
+      "durationMinutes": 120,
+      "dataLimitMB": null,
+      "downloadLimitKbps": null,
+      "uploadLimitKbps": null,
+      "guestLimit": 1
+    }
+  ],
+  "voucherTemplates": [
+    {
+      "id": "example-template-1",
+      "templateName": "Weekday",
+      "durationMinutes": 120,
+      "dataLimitMB": null,
+      "downloadLimitKbps": null,
+      "uploadLimitKbps": null,
+      "guestLimit": 1
+    },
+    {
+      "id": "example-template-2",
+      "templateName": "Weekend",
+      "durationMinutes": 480,
+      "dataLimitMB": null,
+      "downloadLimitKbps": null,
+      "uploadLimitKbps": null,
+      "guestLimit": 1
+    }
+  ],
+  "defaultDurationMinutes": 120
+}

@@ -2,18 +2,23 @@
 
 import { Theme } from "@/components/utils/ThemeSwitcher";
 import { useServerEvents } from "@/hooks/useServerEvents";
+import { AuthUser } from "@/types/auth";
+import { api } from "@/utils/api";
 import {
   generateWifiConfig,
   generateWiFiQRString,
   WifiConfig,
 } from "@/utils/wifi";
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 
 type GlobalContextType = {
   wifiConfig: WifiConfig | null;
   wifiString: string | null;
   theme: Theme;
   setTheme: (t: Theme) => void;
+  user: AuthUser | null;
+  userLoading: boolean;
+  logout: () => Promise<void>;
 };
 
 const GlobalContext = createContext<GlobalContextType | undefined>(undefined);
@@ -24,7 +29,24 @@ export const GlobalProvider: React.FC<{ children: React.ReactNode }> = ({
   const [wifiConfig, setWifiConfig] = useState<WifiConfig | null>(null);
   const [wifiString, setWifiString] = useState<string | null>(null);
   const [theme, setTheme] = useState<Theme>("system");
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [userLoading, setUserLoading] = useState(true);
   useServerEvents();
+
+  // Fetch current user on mount
+  useEffect(() => {
+    api
+      .getMe()
+      .then((u) => setUser(u))
+      .catch(() => setUser(null))
+      .finally(() => setUserLoading(false));
+  }, []);
+
+  const logout = useCallback(async () => {
+    await api.logout();
+    setUser(null);
+    window.location.href = "/login";
+  }, []);
 
   // WiFi setup
   useEffect(() => {
@@ -76,6 +98,9 @@ export const GlobalProvider: React.FC<{ children: React.ReactNode }> = ({
         wifiString,
         theme,
         setTheme,
+        user,
+        userLoading,
+        logout,
       }}
     >
       {children}

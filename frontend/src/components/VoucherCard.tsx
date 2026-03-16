@@ -15,11 +15,18 @@ type Props = {
 };
 
 const VoucherCard = ({ voucher, selected, editMode, onClick }: Props) => {
-  const statusClass = voucher.expired
-    ? "bg-status-danger text-status-danger"
+  const chipClass = voucher.expired
+    ? "chip-danger"
     : voucher.activatedAt
-      ? "bg-status-warning text-status-warning"
-      : "bg-status-success text-status-success";
+      ? "chip-warning"
+      : "chip-success";
+
+  const statusIcon = voucher.expired
+    ? "cancel"
+    : voucher.activatedAt
+      ? "pending"
+      : "check_circle";
+
   const onClickHandler = useCallback(
     () => onClick?.(voucher),
     [voucher, onClick],
@@ -43,15 +50,17 @@ const VoucherCard = ({ voucher, selected, editMode, onClick }: Props) => {
         </div>
       )}
 
-      {/* Primary Information */}
       <div className="mb-2">
         <div className="text-xl voucher-code">{formatCode(voucher.code)}</div>
         <div className="text-lg font-semibold truncate">{voucher.name}</div>
       </div>
 
-      <div className="space-y-1 text-sm text-secondary">
-        <div className="flex justify-between">
-          <span>Guests Used:</span>
+      <div className="space-y-1.5 text-sm text-secondary">
+        <div className="flex justify-between items-center">
+          <span className="flex-center gap-1">
+            <span className="material-symbols-outlined text-base">group</span>
+            Guests
+          </span>
           <span>
             {formatGuestUsage(
               voucher.authorizedGuestCount,
@@ -60,26 +69,39 @@ const VoucherCard = ({ voucher, selected, editMode, onClick }: Props) => {
           </span>
         </div>
 
-        <div className="flex justify-between">
-          <span>Session Time:</span>
+        <div className="flex justify-between items-center">
+          <span className="flex-center gap-1">
+            <span className="material-symbols-outlined text-base">
+              schedule
+            </span>
+            Duration
+          </span>
           <span>{formatDuration(voucher.timeLimitMinutes)}</span>
         </div>
 
         {voucher.activatedAt && (
-          <div className="flex justify-between">
-            <span>First Used:</span>
+          <div className="flex justify-between items-center">
+            <span className="flex-center gap-1">
+              <span className="material-symbols-outlined text-base">
+                play_circle
+              </span>
+              First Used
+            </span>
             <span className="text-xs">{voucher.activatedAt}</span>
           </div>
         )}
 
-        <div className="flex-center-between">
-          <span
-            className={`px-2 py-1 rounded-lg text-xs font-semibold uppercase ${statusClass}`}
-          >
+        <div className="flex-center-between pt-1">
+          <span className={chipClass}>
+            <span className="material-symbols-outlined text-sm">
+              {statusIcon}
+            </span>
             {formatStatus(voucher.expired, voucher.activatedAt)}
           </span>
           {voucher.expiresAt && (
-            <span className="text-xs">Expires: {voucher.expiresAt}</span>
+            <span className="text-xs text-muted">
+              Exp: {voucher.expiresAt}
+            </span>
           )}
         </div>
       </div>

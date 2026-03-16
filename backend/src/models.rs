@@ -66,6 +66,11 @@ pub struct HealthCheckResponse {
     pub status: String,
 }
 
+#[derive(Debug, Serialize)]
+pub struct SuccessMessage {
+    pub message: String,
+}
+
 #[derive(Debug, Deserialize)]
 pub struct DeleteRequest {
     pub ids: String,

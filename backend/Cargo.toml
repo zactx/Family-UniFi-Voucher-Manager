@@ -5,16 +5,20 @@ edition = "2024"
 
 [dependencies]
 axum = "0.8.8"
+axum-extra = { version = "0.10", features = ["cookie"] }
 chrono = { version = "0.4.42" }
 chrono-tz = "0.10.4"
 dotenvy = { version = "0.15.7", optional = true }
+jsonwebtoken = "9"
 percent-encoding = "2.3.2"
 reqwest = { version = "0.13.1", features = ["json"] }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.148"
 tokio = { version = "1.48.0", features = ["full"] }
-tower = "0.5.2" # Remove??
-tower-http = { version = "0.6.8", features = ["cors"] }
+tower = "0.5.2"
+tower-http = { version = "0.6.8", features = ["cors", "set-header"] }
+time = "0.3"
+uuid = { version = "1", features = ["v4"] }
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.22", features = ["env-filter"] }
 

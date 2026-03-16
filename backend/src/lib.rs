@@ -1,3 +1,5 @@
+pub mod auth;
+pub mod config;
 pub mod environment;
 pub mod handlers;
 pub mod models;

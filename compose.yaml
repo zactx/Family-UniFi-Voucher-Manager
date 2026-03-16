@@ -1,27 +1,52 @@
 ---
 services:
   unifi-voucher-manager:
-    image: "docker.io/etiennecollin/unifi-voucher-manager:latest"
-    # Or use the github registry
-    # image: "ghcr.io/etiennecollin/unifi-voucher-manager:latest"
-
-    # To build the image yourself
-    # build:
-    #   context: "./"
-    #   target: "runtime"
-    #   dockerfile: "./Dockerfile"
+    # Build locally from source
+    build:
+      context: "./"
+      target: "runtime"
+      dockerfile: "./Dockerfile"
 
     container_name: "unifi-voucher-manager"
     restart: "unless-stopped"
     ports:
       - "3000:3000"
 
-    # SEE README FOR ENVIRONMENT VARIABLES DOCUMENTATION
+    env_file:
+      - .env
+
     environment:
-      UNIFI_CONTROLLER_URL: "URL to your UniFi controller with protocol (`http://` or `https://`)."
-      UNIFI_API_KEY: "API Key for your UniFi controller."
-      UNIFI_HAS_VALID_CERT: "true" # Set to false only if your UniFi controller does not use a valid SSL certificate. Typically, this should remain true when accessing the controller (UNIFI_CONTROLLER_URL) through a reverse proxy or any setup providing trusted SSL certificates (e.g., Let's Encrypt).
-      WIFI_SSID: "Your guest WiFi SSID" # Optional, but recommended
-      WIFI_PASSWORD: "Youw guest WiFi password" # Optional, but recommended
-      GUEST_SUBNETWORK: "Your guest subnetwork in IPv4 CIDR notation (X.X.X.X/X)" # Optional, but recommended
-      TIMEZONE: "Your timezone (America/Toronto)" # Optional, but recommended
+      # --- UniFi Controller (Required) ---
+      UNIFI_CONTROLLER_URL: "${UNIFI_CONTROLLER_URL}"
+      UNIFI_API_KEY: "${UNIFI_API_KEY}"
+      UNIFI_HAS_VALID_CERT: "${UNIFI_HAS_VALID_CERT:-false}"
+      UNIFI_SITE_ID: "${UNIFI_SITE_ID:-default}"
+
+      # --- Google OAuth2 (Required) ---
+      GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID}"
+      GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET}"
+      ALLOWED_EMAILS: "${ALLOWED_EMAILS}"
+      APP_BASE_URL: "${APP_BASE_URL}"
+      JWT_SECRET: "${JWT_SECRET}"
+
+      # --- WiFi QR Code (Optional) ---
+      WIFI_SSID: "${WIFI_SSID:-}"
+      WIFI_PASSWORD: "${WIFI_PASSWORD:-}"
+
+      # --- Application Settings ---
+      DEFAULT_VOUCHER_DURATION_MINUTES: "${DEFAULT_VOUCHER_DURATION_MINUTES:-120}"
+      TIMEZONE: "${TIMEZONE:-UTC}"
+      CONFIG_FILE_PATH: "/data/config.json"
+
+      # --- Guest Network Restriction (Optional) ---
+      GUEST_SUBNETWORK: "${GUEST_SUBNETWORK:-}"
+
+      # --- Rolling Vouchers ---
+      ROLLING_VOUCHER_DURATION_MINUTES: "${ROLLING_VOUCHER_DURATION_MINUTES:-480}"
+
+    volumes:
+      - uvm-config:/data
+
+volumes:
+  uvm-config:
+    driver: local

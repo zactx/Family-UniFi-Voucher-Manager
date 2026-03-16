@@ -2,14 +2,13 @@
 
 set -e
 
-# Set variables accessible by the frontend
+# Build runtime-config.js for the frontend with env vars that need client-side access
 mkdir -p /app/frontend/public
 
-# Build runtime-config.js containing only env vars that are defined and non-empty.
 node - <<'NODE'
 const fs = require('fs');
 const outPath = '/app/frontend/public/runtime-config.js';
-const keys = ['WIFI_SSID','WIFI_PASSWORD','WIFI_TYPE','WIFI_HIDDEN'];
+const keys = ['WIFI_SSID','WIFI_PASSWORD','WIFI_TYPE','WIFI_HIDDEN','APP_BASE_URL'];
 const cfg = {};
 for (const k of keys) {
   const v = process.env[k];
@@ -21,5 +20,7 @@ fs.writeFileSync(outPath, 'window.__RUNTIME_CONFIG__ = ' + JSON.stringify(cfg) +
 console.log('WROTE', outPath, 'keys=', Object.keys(cfg));
 NODE
 
-# exec the original command
+# Ensure data directory exists for config persistence
+mkdir -p /data 2>/dev/null || true
+
 exec "$@"

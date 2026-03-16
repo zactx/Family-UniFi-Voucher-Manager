@@ -2,14 +2,22 @@ import { NextResponse, NextRequest } from "next/server";
 import { isInBlockedSubnet } from "@/utils/ipv4";
 
 export const config = {
-  matcher: ["/", "/rust-api/:path*"],
+  matcher: [
+    "/",
+    "/rust-api/:path*",
+    "/login",
+    "/kiosk",
+    "/welcome",
+    "/print",
+  ],
 };
 
 const DEFAULT_FRONTEND_TO_BACKEND_URL = "http://127.0.0.1";
 const DEFAULT_BACKEND_BIND_PORT = "8080";
-
 const IPV6_IPV4_MAPPED_PREFIX = "::ffff:";
+const AUTH_COOKIE_NAME = "uvm_session";
 
+const publicPaths = ["/login", "/welcome", "/kiosk", "/api/events"];
 const guestAllowedPaths = [
   "/welcome",
   "/rust-api/vouchers/rolling",
@@ -20,15 +28,12 @@ const guestAllowedPaths = [
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Extract client IP
   let clientIp = request.headers.get("x-forwarded-for") || "";
-
-  // Strip IPv6 prefix if it's a mapped IPv4
   if (clientIp.startsWith(IPV6_IPV4_MAPPED_PREFIX)) {
     clientIp = clientIp.replace(IPV6_IPV4_MAPPED_PREFIX, "");
   }
 
-  // Restrict access based on GUEST_SUBNETWORK env variable
+  // Restrict guest subnetwork access
   const guestSubnet = process.env.GUEST_SUBNETWORK;
   if (guestSubnet) {
     if (
@@ -39,8 +44,24 @@ export function proxy(request: NextRequest) {
     }
   }
 
+  // Auth-protected routes: redirect to /login if no session cookie
+  const isPublic =
+    publicPaths.some((p) => pathname === p || pathname.startsWith(p + "/")) ||
+    pathname.startsWith("/rust-api/auth/") ||
+    pathname.startsWith("/rust-api/vouchers/rolling") ||
+    pathname.startsWith("/_next") ||
+    pathname.match(/\.(svg|ico|png|jpg|js|css)$/);
+
+  if (!isPublic) {
+    const sessionCookie = request.cookies.get(AUTH_COOKIE_NAME);
+    if (!sessionCookie?.value) {
+      const loginUrl = new URL("/login", request.url);
+      return NextResponse.redirect(loginUrl);
+    }
+  }
+
+  // Proxy /rust-api/* to the Rust backend
   if (pathname.startsWith("/rust-api")) {
-    // Remove the /rust-api prefix and reconstruct the path for the backend
     const backendPath = request.nextUrl.pathname.replace(/^\/rust-api/, "/api");
 
     const backendUrl =
@@ -53,8 +74,6 @@ export function proxy(request: NextRequest) {
     );
 
     const response = NextResponse.rewrite(backendFullUrl, { request });
-
-    // Forward the real client IP
     response.headers.set("x-forwarded-for", clientIp);
     return response;
   }

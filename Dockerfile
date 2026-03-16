@@ -101,6 +101,9 @@ COPY --from=node-builder --chown=appuser:appgroup /app/public* ./frontend/public
 COPY --from=node-builder --chown=appuser:appgroup /app/.next/standalone ./frontend
 COPY --from=node-builder --chown=appuser:appgroup /app/.next/static ./frontend/.next/static
 
+# Create config data directory
+RUN mkdir -p /data && chown appuser:appgroup /data
+
 USER appuser
 
 ENV FRONTEND_BIND_HOST="0.0.0.0"
